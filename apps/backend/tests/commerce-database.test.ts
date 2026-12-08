@@ -28,7 +28,7 @@ async function stock() {
 describe("Commerce database constraints", () => {
   beforeAll(async () => {
     const url = new URL(process.env.DATABASE_URL ?? "");
-    if (!["localhost", "127.0.0.1"].includes(url.hostname) || url.pathname !== "/marketsphere_db" || url.port !== "5443") {
+    if (!["localhost", "127.0.0.1"].includes(url.hostname) || url.pathname !== "/marketsphere_db" || url.port !== (process.env.MARKETSPHERE_ISOLATED_TEST === "1" ? "55443" : "5443")) {
       throw new Error("Tests require the local MarketSphere development database on port 5443");
     }
     db = new Client({ connectionString: url.toString(), connectionTimeoutMillis: 5000, statement_timeout: 5000 });

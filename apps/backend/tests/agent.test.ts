@@ -20,7 +20,7 @@ const buy=(token:string,key=randomUUID(),code?:string)=>request(app).post(`${bas
 const stock=()=>prisma.inventory.findUniqueOrThrow({where:{id:inventoryId}});
 beforeEach(async()=>{
   const url=new URL(process.env.DATABASE_URL??"");
-  if(process.env.NODE_ENV==="production"||!["127.0.0.1","localhost"].includes(url.hostname)||url.port!=="5443"||url.pathname!=="/marketsphere_db")throw new Error("Local development database only");
+  if(process.env.NODE_ENV==="production"||!["127.0.0.1","localhost"].includes(url.hostname)||url.port !== (process.env.MARKETSPHERE_ISOLATED_TEST === "1" ? "55443" : "5443")||url.pathname!=="/marketsphere_db")throw new Error("Local development database only");
   users=[];sellerId=categoryId=inventoryId=skuId=discountId=discountCode="";
   a=await account("CUSTOMER");b=await account("CUSTOMER");admin=await account("ADMIN");const seller=await account("SELLER");
   sellerId=(await prisma.seller.create({data:{userId:seller.id,storeName:"Fixture store",slug:randomUUID(),status:"APPROVED"}})).id;
