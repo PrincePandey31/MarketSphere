@@ -33,3 +33,4 @@ test-results/
 docs/evidence/phase13/
 apps/frontend/playwright-report/
 apps/frontend/test-results/
+deploy/.env

@@ -1,0 +1,137 @@
+name: MarketSphere quality and images
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish immutable commit-tagged images to GHCR
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16-trixie
+        env:
+          POSTGRES_USER: marketsphere
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: marketsphere_db
+        ports: [55443:5432]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U marketsphere -d marketsphere_db"
+          --health-interval 5s --health-timeout 4s --health-retries 20
+      redis:
+        image: redis:7.4-alpine
+        ports: [56383:6379]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://marketsphere:ci-only-password@127.0.0.1:55443/marketsphere_db
+      REDIS_URL: redis://127.0.0.1:56383
+      FRONTEND_URL: http://localhost:3010
+      AUTH_ACCESS_SECRET: ci-only-access-secret-not-for-production-12345
+      MARKETSPHERE_ISOLATED_TEST: '1'
+      MARKETSPHERE_SERVICE_KEY: ci-only-service-secret-not-for-production-12345
+      MARKETSPHERE_SANDBOX_SECRET: ci-only-sandbox-secret-not-for-production-12345
+      MARKETSPHERE_SANDBOX_ENABLED: '1'
+      MARKETSPHERE_AGENT_ENABLED: '1'
+      MARKETSPHERE_MODEL_ENABLED: '0'
+      MARKETSPHERE_AI_URL: http://127.0.0.1:1
+      NEXT_PUBLIC_API_URL: http://localhost:5010/api/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: mkdir -p evidence
+      - run: npm ci
+      - name: Migrations and backend quality
+        working-directory: apps/backend
+        run: |
+          set -o pipefail
+          npx prisma validate --config prisma7.config.ts
+          npx prisma migrate deploy --config prisma7.config.ts
+          npx prisma generate --config prisma7.config.ts
+          npm run typecheck
+          NODE_ENV=test npm test -- --maxWorkers=1 --testTimeout=30000 --hookTimeout=30000 | tee ../../evidence/backend-tests.log
+          npm run build
+      - name: Python tests and AI gate
+        working-directory: services/marketplace-ai
+        run: |
+          set -o pipefail
+          python -m pip install --only-binary=:all: -r requirements.txt
+          python -m pytest -q | tee ../../evidence/python-tests.log
+          python -m app.evaluate --output ../../evidence/ai-evaluation.json
+      - name: Frontend quality
+        working-directory: apps/frontend
+        run: |
+          set -o pipefail
+          npm run typecheck
+          npm test | tee ../../evidence/frontend-tests.log
+          npm run build
+      - name: API contract checks
+        run: python scripts/phase14/check-contracts.py
+      - name: Dependency security gate
+        run: |
+          set -o pipefail
+          npm audit --audit-level=high --json | tee evidence/npm-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-evidence
+          path: evidence/
+  images:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and smoke test complete stack
+        run: |
+          set -euo pipefail
+          umask 077
+          for k in POSTGRES_PASSWORD AUTH_ACCESS_SECRET MARKETSPHERE_SERVICE_KEY MARKETSPHERE_SANDBOX_SECRET; do
+            printf '%s=%s\n' "$k" "$(openssl rand -hex 32)" >> deploy/.env
+          done
+          docker compose --env-file deploy/.env -f deploy/compose.yml build api frontend ai
+          docker compose --env-file deploy/.env -f deploy/compose.yml up -d --wait --wait-timeout 240 --no-build --pull missing
+          node scripts/phase14/probe.mjs
+      - name: Publish requested release images
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          repo=$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')
+          for service in api frontend ai; do
+            image="ghcr.io/$repo-$service:$GITHUB_SHA"
+            docker tag "marketsphere-$service:local" "$image"
+            docker push "$image"
+          done
+      - name: Collect container status
+        if: always()
+        run: |
+          mkdir -p evidence
+          docker compose --env-file deploy/.env -f deploy/compose.yml ps -a > evidence/compose-status.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-evidence
+          path: evidence/
+      - name: Cleanup
+        if: always()
+        run: docker compose --env-file deploy/.env -f deploy/compose.yml down -v || true
