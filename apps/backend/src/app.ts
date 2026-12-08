@@ -1,3 +1,4 @@
+import fulfillmentRoutes, { webhookRoutes as sandboxWebhookRoutes } from "./modules/fulfillment/routes.js";
 import discoveryRoutes from "./modules/discovery/routes.js";
 import commerceRoutes from "./modules/commerce/routes.js";
 import inventoryRoutes from "./modules/inventory/routes.js";
@@ -30,6 +31,7 @@ app.use(cors({
   credentials: true
 }));
 
+app.use("/api/v1/webhooks", sandboxWebhookRoutes);
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
@@ -75,6 +77,8 @@ app.use("/api/v1/inventory", inventoryRoutes);
 app.use("/api/v1/commerce", commerceRoutes);
 
 app.use("/api/v1/discovery", discoveryRoutes);
+
+app.use("/api/v1/fulfillment", fulfillmentRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
