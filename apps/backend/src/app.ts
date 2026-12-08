@@ -1,3 +1,5 @@
+import authRoutes from "./modules/security/auth.js";
+import securityRoutes from "./modules/security/routes.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -58,6 +60,9 @@ app.get("/ready", async (_req, res) => {
     redis: cache ? "connected" : "unavailable"
   });
 });
+
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/security", securityRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
