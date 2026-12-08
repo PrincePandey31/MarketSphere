@@ -48,3 +48,6 @@ def normalize_feed(data: FeedInput):
         raise HTTPException(422, str(exc)) from exc
     logger.info("feed accepted=%s rejected=%s duplicates=%s", result["accepted"], result["rejected"], result["duplicates"])
     return result
+
+from .discovery import router as discovery_router
+app.include_router(discovery_router, dependencies=[Depends(require_internal_key)])
