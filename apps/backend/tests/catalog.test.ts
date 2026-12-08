@@ -63,6 +63,23 @@ describe("Seller onboarding and product catalog", () => {
     expect(calls.map(r => r.status).sort()).toEqual([200,409]);
     expect((await prisma.user.findUniqueOrThrow({ where: { id: users[0] } })).role).toBe("SELLER");
   });
+  it("allows an existing seller-role account without a profile to apply and requires admin approval", async () => {
+    const email = `orphan-seller-${suffix}@example.invalid`;
+    const user = await prisma.user.create({ data: { name: "Unapproved seller", email, passwordHash: await bcrypt.hash(password, 12), role: "SELLER" } });
+    users.push(user.id);
+    const login = await request(app).post("/api/v1/auth/login").send({ email, password });
+    expect(login.status).toBe(200);
+    const token = login.body.data.accessToken;
+    const body = { storeName: "New Store", slug: `orphan-${suffix}` };
+    const applied = await request(app).post(`${base}/seller/applications`).set("Authorization", bearer(token)).send(body);
+    expect(applied.status).toBe(201);
+    expect(applied.body.data.status).toBe("PENDING");
+    expect((await request(app).get(`${base}/seller/products`).set("Authorization", bearer(token))).status).toBe(403);
+    expect((await request(app).post(`${base}/admin/applications/${applied.body.data.id}/approve`).set("Authorization", bearer(token))).status).toBe(403);
+    expect((await request(app).post(`${base}/admin/applications/${applied.body.data.id}/approve`).set("Authorization", bearer(adminToken))).status).toBe(200);
+    expect((await request(app).get(`${base}/seller/products`).set("Authorization", bearer(token))).status).toBe(200);
+    expect((await request(app).post(`${base}/seller/applications`).set("Authorization", bearer(token)).send(body)).status).toBe(409);
+  });
   it("creates categories and draft products", async () => {
     const cat = await request(app).post(`${base}/admin/categories`).set("Authorization", bearer(adminToken)).send({ name: "Fixture category", slug: suffix });
     expect(cat.status).toBe(201);
