@@ -75,6 +75,8 @@ enum DocumentScope {
 }
 
 model User {
+  authSessions AuthSession[]
+  warehouseAccesses WarehouseAccess[]
   id           String @id @default(uuid())
   email        String @unique
   passwordHash String
@@ -151,6 +153,7 @@ model SKU {
 }
 
 model Warehouse {
+  accesses WarehouseAccess[]
   id          String @id @default(uuid())
   sellerId    String
   seller      Seller @relation(fields: [sellerId], references: [id])
@@ -425,4 +428,24 @@ model AuditLog {
   createdAt DateTime @default(now())
   @@index([entity, entityId])
   @@index([actorId, createdAt])
+}
+
+model AuthSession {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  @@index([userId, expiresAt])
+}
+
+model WarehouseAccess {
+  userId      String
+  warehouseId String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  warehouse   Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  @@id([userId, warehouseId])
 }
