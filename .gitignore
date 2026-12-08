@@ -26,3 +26,7 @@ services/marketplace-ai/runtime/
 services/marketplace-ai/.env.service-key
 
 services/marketplace-ai/.pytest_cache/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
