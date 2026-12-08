@@ -1,3 +1,4 @@
+import inventoryRoutes from "./modules/inventory/routes.js";
 import catalogRoutes from "./modules/catalog/routes.js";
 import authRoutes from "./modules/security/auth.js";
 import securityRoutes from "./modules/security/routes.js";
@@ -66,6 +67,8 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/security", securityRoutes);
 
 app.use("/api/v1/catalog", catalogRoutes);
+
+app.use("/api/v1/inventory", inventoryRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
