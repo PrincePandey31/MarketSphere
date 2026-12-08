@@ -6,5 +6,12 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @marketsphere/backend",
+    "test:api": "npm run test -w @marketsphere/backend",
+    "build:api": "npm run build -w @marketsphere/backend",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down"
+  }
 }
