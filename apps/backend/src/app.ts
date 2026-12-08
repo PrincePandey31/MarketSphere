@@ -17,6 +17,7 @@ import { prisma } from "./config/database.js";
 import { redis } from "./config/redis.js";
 
 export const app = express();
+if (process.env.MARKETSPHERE_TRUST_PROXY === "1") app.set("trust proxy", 1);
 
 app.disable("x-powered-by");
 
