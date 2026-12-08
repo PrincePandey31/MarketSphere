@@ -30,7 +30,7 @@ const adjust = (delta:number,requestKey:string,token=sellerToken) => request(app
 const stock = () => prisma.inventory.findUniqueOrThrow({where:{id:inventoryId}});
 beforeAll(async()=>{
   const url = new URL(process.env.DATABASE_URL ?? "");
-  if(process.env.NODE_ENV==="production" || !["127.0.0.1","localhost"].includes(url.hostname) || url.port!=="5443" || url.pathname!=="/marketsphere_db") throw new Error("Local development database only");
+  if(process.env.NODE_ENV==="production" || !["127.0.0.1","localhost"].includes(url.hostname) || url.port !== (process.env.MARKETSPHERE_ISOLATED_TEST === "1" ? "55443" : "5443") || url.pathname!=="/marketsphere_db") throw new Error("Local development database only");
   const s=await account("SELLER"), other=await account("SELLER"), a=await account("CUSTOMER"), b=await account("CUSTOMER"), op=await account("WAREHOUSE_OPERATOR");
   sellerToken=s.token; otherToken=other.token; customerA=a.id; customerB=b.id; tokenA=a.token; tokenB=b.token; operatorToken=op.token; operatorId=op.id;
   for(const u of [s,other]) {

@@ -29,7 +29,7 @@ async function delivered(){await paid();const s=await post(`/admin/orders/${orde
 async function returned(){await delivered();const item=await prisma.orderItem.findFirstOrThrow({where:{orderId}});const r=await post("/returns",a.token).send({orderItemId:item.id,reason:"Synthetic return"});expect(r.status).toBe(200);const id=r.body.data.id;expect((await patch(id,"APPROVED")).status).toBe(200);expect((await patch(id,"RECEIVED")).status).toBe(200);return id;}
 beforeEach(async()=>{
   const url=new URL(process.env.DATABASE_URL??"");
-  if(process.env.NODE_ENV==="production"||!["127.0.0.1","localhost"].includes(url.hostname)||url.port!=="5443"||url.pathname!=="/marketsphere_db")throw new Error("Local development database only");
+  if(process.env.NODE_ENV==="production"||!["127.0.0.1","localhost"].includes(url.hostname)||url.port !== (process.env.MARKETSPHERE_ISOLATED_TEST === "1" ? "55443" : "5443")||url.pathname!=="/marketsphere_db")throw new Error("Local development database only");
   users=[];eventIds=[];sellerId=categoryId=inventoryId=skuId=orderId="";
   process.env.MARKETSPHERE_SANDBOX_SECRET=secret;process.env.MARKETSPHERE_SANDBOX_ENABLED="1";
   a=await account("CUSTOMER");b=await account("CUSTOMER");admin=await account("ADMIN");seller=await account("SELLER");

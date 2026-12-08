@@ -14,7 +14,7 @@ let customerToken = "", adminToken = "", otherToken = "", sellerId = "", categor
 const bearer = (token: string) => `Bearer ${token}`;
 beforeAll(async () => {
   const url = new URL(process.env.DATABASE_URL ?? "");
-  if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1"].includes(url.hostname) || url.port !== "5443" || url.pathname !== "/marketsphere_db") throw new Error("Local development database only");
+  if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1"].includes(url.hostname) || url.port !== (process.env.MARKETSPHERE_ISOLATED_TEST === "1" ? "55443" : "5443") || url.pathname !== "/marketsphere_db") throw new Error("Local development database only");
   const hash = await bcrypt.hash(password, 12);
   for (const role of ["CUSTOMER", "ADMIN", "SELLER"] as const) {
     const email = `${role.toLowerCase()}-${suffix}@example.invalid`;

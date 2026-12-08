@@ -29,7 +29,7 @@ const bearer = (token: string) => `Bearer ${token}`;
 
 beforeAll(async () => {
   const url = new URL(process.env.DATABASE_URL ?? "");
-  if (!["localhost", "127.0.0.1"].includes(url.hostname) || url.pathname !== "/marketsphere_db" || url.port !== "5443") throw new Error("Security tests require the local MarketSphere development database");
+  if (!["localhost", "127.0.0.1"].includes(url.hostname) || url.pathname !== "/marketsphere_db" || url.port !== (process.env.MARKETSPHERE_ISOLATED_TEST === "1" ? "55443" : "5443")) throw new Error("Security tests require the local MarketSphere development database");
   const hash = await bcrypt.hash(password, 12);
   const makeUser = async (email: string, role: "CUSTOMER" | "SELLER") => {
     const user = await prisma.user.create({ data: { email, name: "Security fixture", passwordHash: hash, role } });
