@@ -13,5 +13,11 @@
     "build:api": "npm run build -w @marketsphere/backend",
     "infra:up": "docker compose up -d --wait",
     "infra:down": "docker compose down"
+  },
+  "overrides": {
+    "effect": "3.22.1"
+  },
+  "devDependencies": {
+    "effect": "3.22.1"
   }
 }
