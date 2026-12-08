@@ -20,3 +20,9 @@ __pycache__/
 .DS_Store
 
 apps/backend/src/generated/
+
+services/marketplace-ai/runtime/
+
+services/marketplace-ai/.env.service-key
+
+services/marketplace-ai/.pytest_cache/
