@@ -1,3 +1,4 @@
+import agentRoutes from "./modules/agent/routes.js";
 import fulfillmentRoutes, { webhookRoutes as sandboxWebhookRoutes } from "./modules/fulfillment/routes.js";
 import discoveryRoutes from "./modules/discovery/routes.js";
 import commerceRoutes from "./modules/commerce/routes.js";
@@ -79,6 +80,8 @@ app.use("/api/v1/commerce", commerceRoutes);
 app.use("/api/v1/discovery", discoveryRoutes);
 
 app.use("/api/v1/fulfillment", fulfillmentRoutes);
+
+app.use("/api/v1/agent", agentRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
