@@ -1,3 +1,4 @@
+import catalogRoutes from "./modules/catalog/routes.js";
 import authRoutes from "./modules/security/auth.js";
 import securityRoutes from "./modules/security/routes.js";
 import express from "express";
@@ -63,6 +64,8 @@ app.get("/ready", async (_req, res) => {
 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/security", securityRoutes);
+
+app.use("/api/v1/catalog", catalogRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
