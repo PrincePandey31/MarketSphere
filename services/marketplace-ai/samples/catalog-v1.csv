@@ -1,0 +1,6 @@
+sku,name,category,description,price_inr
+HP-001,Wireless Headphones,Electronics,Bluetooth over-ear headphones,1499.00
+KB-002,Mechanical Keyboard,Electronics,Compact keyboard,2499.50
+hp-001,Duplicate Headphones,Electronics,Duplicate source row,1499
+BAD-003,Invalid Price,Electronics,Invalid synthetic row,-10
+BAG-004,Travel Backpack,Accessories,Water resistant backpack,799.00

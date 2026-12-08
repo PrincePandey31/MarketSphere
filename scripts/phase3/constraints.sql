@@ -1,0 +1,17 @@
+ALTER TABLE "Seller" ADD CONSTRAINT seller_commission_bps CHECK ("commissionBps" BETWEEN 0 AND 10000);
+ALTER TABLE "SKU" ADD CONSTRAINT sku_price_positive CHECK ("priceMinor" >= 0);
+ALTER TABLE "Inventory" ADD CONSTRAINT inventory_stock_bounds CHECK ("onHand" >= 0 AND reserved >= 0 AND reserved <= "onHand" AND version >= 0);
+ALTER TABLE "StockMovement" ADD CONSTRAINT movement_nonzero CHECK ("onHandDelta" <> 0 OR "reservedDelta" <> 0);
+ALTER TABLE "Reservation" ADD CONSTRAINT reservation_quantity_positive CHECK (quantity > 0);
+ALTER TABLE "CartItem" ADD CONSTRAINT cart_quantity_positive CHECK (quantity > 0);
+ALTER TABLE "Discount" ADD CONSTRAINT discount_bounds CHECK ("percentBps" BETWEEN 0 AND 10000 AND "startsAt" < "endsAt" AND "usedCount" >= 0 AND ("maxUses" IS NULL OR "maxUses" >= "usedCount"));
+ALTER TABLE "Order" ADD CONSTRAINT order_amounts CHECK ("subtotalMinor" >= 0 AND "discountMinor" BETWEEN 0 AND "subtotalMinor" AND "shippingMinor" >= 0 AND "totalMinor" = "subtotalMinor"::bigint - "discountMinor" + "shippingMinor");
+ALTER TABLE "OrderItem" ADD CONSTRAINT order_item_amounts CHECK (quantity > 0 AND "unitPriceMinor" >= 0 AND "lineTotalMinor" = quantity::bigint * "unitPriceMinor");
+ALTER TABLE "Payment" ADD CONSTRAINT payment_amount_positive CHECK ("amountMinor" > 0);
+ALTER TABLE "ReturnRequest" ADD CONSTRAINT return_quantity_positive CHECK (quantity > 0);
+ALTER TABLE "Refund" ADD CONSTRAINT refund_amount_positive CHECK ("amountMinor" > 0);
+ALTER TABLE "Settlement" ADD CONSTRAINT settlement_bounds CHECK ("amountMinor" >= 0 AND "periodEnd" > "periodStart");
+ALTER TABLE "Commission" ADD CONSTRAINT commission_bounds CHECK ("amountMinor" >= 0 AND "rateBps" BETWEEN 0 AND 10000);
+ALTER TABLE "Review" ADD CONSTRAINT review_rating_bounds CHECK (rating BETWEEN 1 AND 5);
+ALTER TABLE "KnowledgeDocument" ADD CONSTRAINT document_scope CHECK ((scope = 'SELLER' AND "sellerId" IS NOT NULL) OR (scope <> 'SELLER' AND "sellerId" IS NULL));
+CREATE INDEX knowledge_chunk_embedding_hnsw ON "KnowledgeChunk" USING hnsw (embedding vector_cosine_ops) WHERE embedding IS NOT NULL;

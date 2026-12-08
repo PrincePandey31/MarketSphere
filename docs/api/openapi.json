@@ -1,0 +1,2199 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MarketSphere API reference",
+    "version": "0.14.0",
+    "description": "Route inventory and representative examples from Phases 4\u201312. Request schemas illustrate examples and are not exhaustive validation contracts. Consult Zod route definitions for complete constraints."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    },
+    {
+      "url": "http://localhost:5010/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "sandboxSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Sandbox-Signature"
+      }
+    }
+  },
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /register",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "email",
+                  "password"
+                ]
+              },
+              "example": {
+                "name": "Demo customer",
+                "email": "customer@example.test",
+                "password": "demo-only-password"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /login",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              },
+              "example": {
+                "email": "customer@example.test",
+                "password": "demo-only-password"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /refresh",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refreshToken": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "refreshToken"
+                ]
+              },
+              "example": {
+                "refreshToken": "0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /logout",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "GET /me",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/security/admin/summary": {
+      "get": {
+        "tags": [
+          "security"
+        ],
+        "summary": "GET /admin/summary",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/security/seller/products/{id}": {
+      "get": {
+        "tags": [
+          "security"
+        ],
+        "summary": "GET /seller/products/:id",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/security/customer/orders/{id}": {
+      "get": {
+        "tags": [
+          "security"
+        ],
+        "summary": "GET /customer/orders/:id",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/security/warehouse/inventory/{id}": {
+      "get": {
+        "tags": [
+          "security"
+        ],
+        "summary": "GET /warehouse/inventory/:id",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/security/support/orders/{id}/status": {
+      "get": {
+        "tags": [
+          "security"
+        ],
+        "summary": "GET /support/orders/:id/status",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/security/ai/documents/{id}": {
+      "get": {
+        "tags": [
+          "security"
+        ],
+        "summary": "GET /ai/documents/:id",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/catalog/categories": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "GET /categories",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "security": []
+      }
+    },
+    "/catalog/products": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "GET /products",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "security": [],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/catalog/products/{id}": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "GET /products/:id",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "security": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/catalog/seller/applications": {
+      "post": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "POST /seller/applications",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "storeName": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "storeName",
+                  "slug"
+                ]
+              },
+              "example": {
+                "storeName": "Demo Store",
+                "slug": "demo-store"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/seller/application": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "GET /seller/application",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/catalog/admin/applications": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "GET /admin/applications",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/catalog/admin/applications/{id}/approve": {
+      "post": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "POST /admin/applications/:id/approve",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/catalog/admin/categories": {
+      "post": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "POST /admin/categories",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "slug"
+                ]
+              },
+              "example": {
+                "name": "Electronics",
+                "slug": "electronics"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/seller/products": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "GET /seller/products",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "POST /seller/products",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "categoryId": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "slug",
+                  "categoryId",
+                  "description"
+                ]
+              },
+              "example": {
+                "name": "Headphones",
+                "slug": "headphones",
+                "categoryId": "00000000-0000-4000-8000-000000000001",
+                "description": "Bluetooth headphones"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/seller/products/{id}": {
+      "patch": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "PATCH /seller/products/:id",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "active": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "active"
+                ]
+              },
+              "example": {
+                "active": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/seller/products/{id}/skus": {
+      "post": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "POST /seller/products/:id/skus",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "priceMinor": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "code",
+                  "priceMinor"
+                ]
+              },
+              "example": {
+                "code": "HP-01",
+                "priceMinor": 149900
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/seller/products/{id}/skus/{skuId}": {
+      "patch": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "PATCH /seller/products/:id/skus/:skuId",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "skuId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "priceMinor": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "priceMinor"
+                ]
+              },
+              "example": {
+                "priceMinor": 139900
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/warehouses": {
+      "post": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "POST /warehouses",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "code"
+                ]
+              },
+              "example": {
+                "name": "Demo warehouse",
+                "code": "WH01"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "GET /warehouses",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/inventory/warehouses/{id}/operators": {
+      "post": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "POST /warehouses/:id/operators",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/inventory/items": {
+      "post": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "POST /items",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "skuId": {
+                    "type": "string"
+                  },
+                  "warehouseId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "skuId",
+                  "warehouseId"
+                ]
+              },
+              "example": {
+                "skuId": "00000000-0000-4000-8000-000000000001",
+                "warehouseId": "00000000-0000-4000-8000-000000000002"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "GET /items",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/inventory/items/{id}/adjust": {
+      "post": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "POST /items/:id/adjust",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "delta": {
+                    "type": "integer"
+                  },
+                  "idempotencyKey": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "delta",
+                  "idempotencyKey"
+                ]
+              },
+              "example": {
+                "delta": 10,
+                "idempotencyKey": "stock-demo-001"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/items/{id}/movements": {
+      "get": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "GET /items/:id/movements",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/inventory/orders/{id}/reserve": {
+      "post": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "POST /orders/:id/reserve",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/inventory/orders/{id}/cancel": {
+      "post": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "POST /orders/:id/cancel",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/commerce/cart": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /cart",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "DELETE /cart",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/commerce/cart/items/{skuId}": {
+      "put": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "PUT /cart/items/:skuId",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "skuId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "quantity": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "quantity"
+                ]
+              },
+              "example": {
+                "quantity": 1
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "DELETE /cart/items/:skuId",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "skuId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/commerce/checkout": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /checkout",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "idempotencyKey": {
+                    "type": "string"
+                  },
+                  "shippingAddress": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "line1": {
+                        "type": "string"
+                      },
+                      "city": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string"
+                      },
+                      "postalCode": {
+                        "type": "string"
+                      },
+                      "country": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "line1",
+                      "city",
+                      "state",
+                      "postalCode",
+                      "country"
+                    ]
+                  }
+                },
+                "required": [
+                  "idempotencyKey",
+                  "shippingAddress"
+                ]
+              },
+              "example": {
+                "idempotencyKey": "checkout-demo-001",
+                "shippingAddress": {
+                  "name": "Demo customer",
+                  "line1": "123 Demo Street",
+                  "city": "Indore",
+                  "state": "Madhya Pradesh",
+                  "postalCode": "452001",
+                  "country": "IN"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commerce/orders": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /orders",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/commerce/orders/{id}": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /orders/:id",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/commerce/orders/{id}/cancel": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /orders/:id/cancel",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/commerce/admin/discounts": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /admin/discounts",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "percentBps": {
+                    "type": "integer"
+                  },
+                  "startsAt": {
+                    "type": "string"
+                  },
+                  "endsAt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "code",
+                  "percentBps",
+                  "startsAt",
+                  "endsAt"
+                ]
+              },
+              "example": {
+                "code": "SAVE10",
+                "percentBps": 1000,
+                "startsAt": "2027-01-01T00:00:00Z",
+                "endsAt": "2027-02-01T00:00:00Z"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discovery/index/{productId}": {
+      "post": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "POST /index/:productId",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/discovery/search": {
+      "post": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "POST /search",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  },
+                  "limit": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "query",
+                  "limit"
+                ]
+              },
+              "example": {
+                "query": "wireless headphones",
+                "limit": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discovery/answer": {
+      "post": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "POST /answer",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  },
+                  "limit": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "query",
+                  "limit"
+                ]
+              },
+              "example": {
+                "query": "wireless headphones",
+                "limit": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discovery/recommendations": {
+      "get": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "GET /recommendations",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/webhooks/sandbox": {
+      "post": {
+        "tags": [
+          "webhooks"
+        ],
+        "summary": "POST /sandbox",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "security": [
+          {
+            "sandboxSignature": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Sandbox-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unix seconds; HMAC over timestamp dot raw body, within 300 seconds."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "eventId": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "orderId": {
+                    "type": "string"
+                  },
+                  "reference": {
+                    "type": "string"
+                  },
+                  "amountMinor": {
+                    "type": "integer"
+                  },
+                  "currency": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "eventId",
+                  "type",
+                  "orderId",
+                  "reference",
+                  "amountMinor",
+                  "currency"
+                ]
+              },
+              "example": {
+                "eventId": "event-demo-001",
+                "type": "payment.succeeded",
+                "orderId": "00000000-0000-4000-8000-000000000001",
+                "reference": "payment-demo-001",
+                "amountMinor": 149900,
+                "currency": "INR"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fulfillment/orders/{id}/payment": {
+      "post": {
+        "tags": [
+          "fulfillment"
+        ],
+        "summary": "POST /orders/:id/payment",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "fulfillment"
+        ],
+        "summary": "GET /orders/:id/payment",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/fulfillment/admin/orders/{id}/shipment": {
+      "post": {
+        "tags": [
+          "fulfillment"
+        ],
+        "summary": "POST /admin/orders/:id/shipment",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/fulfillment/returns": {
+      "post": {
+        "tags": [
+          "fulfillment"
+        ],
+        "summary": "POST /returns",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "orderItemId": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "orderItemId",
+                  "reason"
+                ]
+              },
+              "example": {
+                "orderItemId": "00000000-0000-4000-8000-000000000001",
+                "reason": "Product did not meet expectations"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "fulfillment"
+        ],
+        "summary": "GET /returns",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/fulfillment/admin/returns": {
+      "get": {
+        "tags": [
+          "fulfillment"
+        ],
+        "summary": "GET /admin/returns",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/fulfillment/admin/returns/{id}": {
+      "patch": {
+        "tags": [
+          "fulfillment"
+        ],
+        "summary": "PATCH /admin/returns/:id",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "example": {
+                "status": "APPROVED"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fulfillment/admin/returns/{id}/refund": {
+      "post": {
+        "tags": [
+          "fulfillment"
+        ],
+        "summary": "POST /admin/returns/:id/refund",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/fulfillment/admin/settlements": {
+      "post": {
+        "tags": [
+          "fulfillment"
+        ],
+        "summary": "POST /admin/settlements",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "orderId": {
+                    "type": "string"
+                  },
+                  "sellerId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "orderId",
+                  "sellerId"
+                ]
+              },
+              "example": {
+                "orderId": "00000000-0000-4000-8000-000000000001",
+                "sellerId": "00000000-0000-4000-8000-000000000002"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fulfillment/seller/settlements": {
+      "get": {
+        "tags": [
+          "fulfillment"
+        ],
+        "summary": "GET /seller/settlements",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        }
+      }
+    },
+    "/agent/workflows": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "POST /workflows",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "requestKey": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query",
+                  "quantity",
+                  "requestKey"
+                ]
+              },
+              "example": {
+                "query": "headphones",
+                "quantity": 1,
+                "requestKey": "00000000-0000-4000-8000-000000000001"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/workflows/{id}": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "GET /workflows/:id",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/agent/workflows/{id}/select": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "POST /workflows/:id/select",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "skuId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "skuId"
+                ]
+              },
+              "example": {
+                "skuId": "00000000-0000-4000-8000-000000000001"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/workflows/{id}/approve": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "POST /workflows/:id/approve",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "approve": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "approve"
+                ]
+              },
+              "example": {
+                "approve": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/workflows/{id}/cancel": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "POST /workflows/:id/cancel",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/agent/mcp": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "POST /mcp",
+        "responses": {
+          "200": {
+            "description": "Successful request"
+          },
+          "default": {
+            "description": "Status and error depend on validation, authorization and resource state"
+          },
+          "201": {
+            "description": "Created, where supported"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "jsonrpc",
+                  "id",
+                  "method"
+                ]
+              },
+              "example": {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/list"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
