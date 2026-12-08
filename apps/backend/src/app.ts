@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
-import pinoHttp from "pino-http";
+import { pinoHttp } from "pino-http";
 import { randomUUID } from "node:crypto";
 import { env } from "./config/env.js";
 import { prisma } from "./config/database.js";
@@ -83,3 +83,4 @@ app.use((
     error: status === 400 ? "Invalid request" : "Internal server error"
   });
 });
+
