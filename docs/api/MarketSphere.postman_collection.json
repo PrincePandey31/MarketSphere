@@ -1,0 +1,857 @@
+{
+  "info": {
+    "name": "MarketSphere API examples",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8090/api/v1"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "skuId",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "POST /register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo customer\",\n  \"email\": \"customer@example.test\",\n  \"password\": \"demo-only-password\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.test\",\n  \"password\": \"demo-only-password\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /refresh",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/refresh",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"0000000000000000000000000000000000000000000000000000000000000000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "GET /me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        }
+      ]
+    },
+    {
+      "name": "security",
+      "item": [
+        {
+          "name": "GET /admin/summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/security/admin/summary",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "GET /seller/products/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/security/seller/products/{{id}}",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "GET /customer/orders/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/security/customer/orders/{{id}}",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "GET /warehouse/inventory/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/security/warehouse/inventory/{{id}}",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "GET /support/orders/:id/status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/security/support/orders/{{id}}/status",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "GET /ai/documents/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/security/ai/documents/{{id}}",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        }
+      ]
+    },
+    {
+      "name": "catalog",
+      "item": [
+        {
+          "name": "GET /categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/catalog/categories",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/catalog/products",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /products/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/catalog/products/{{id}}",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /seller/applications",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/catalog/seller/applications",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeName\": \"Demo Store\",\n  \"slug\": \"demo-store\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /seller/application",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/catalog/seller/application",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "GET /admin/applications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/catalog/admin/applications",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /admin/applications/:id/approve",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/catalog/admin/applications/{{id}}/approve",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /admin/categories",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/catalog/admin/categories",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Electronics\",\n  \"slug\": \"electronics\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /seller/products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/catalog/seller/products",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /seller/products",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/catalog/seller/products",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Headphones\",\n  \"slug\": \"headphones\",\n  \"categoryId\": \"00000000-0000-4000-8000-000000000001\",\n  \"description\": \"Bluetooth headphones\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /seller/products/:id",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/catalog/seller/products/{{id}}",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /seller/products/:id/skus",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/catalog/seller/products/{{id}}/skus",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"HP-01\",\n  \"priceMinor\": 149900\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /seller/products/:id/skus/:skuId",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/catalog/seller/products/{{id}}/skus/{{skuId}}",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"priceMinor\": 139900\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "item": [
+        {
+          "name": "POST /warehouses",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/inventory/warehouses",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo warehouse\",\n  \"code\": \"WH01\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /warehouses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/inventory/warehouses",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /warehouses/:id/operators",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/inventory/warehouses/{{id}}/operators",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /items",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/inventory/items",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skuId\": \"00000000-0000-4000-8000-000000000001\",\n  \"warehouseId\": \"00000000-0000-4000-8000-000000000002\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /items",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/inventory/items",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /items/:id/adjust",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/inventory/items/{{id}}/adjust",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"delta\": 10,\n  \"idempotencyKey\": \"stock-demo-001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /items/:id/movements",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/inventory/items/{{id}}/movements",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /orders/:id/reserve",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/inventory/orders/{{id}}/reserve",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /orders/:id/cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/inventory/orders/{{id}}/cancel",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        }
+      ]
+    },
+    {
+      "name": "commerce",
+      "item": [
+        {
+          "name": "GET /cart",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/commerce/cart",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "PUT /cart/items/:skuId",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/commerce/cart/items/{{skuId}}",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /cart/items/:skuId",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/commerce/cart/items/{{skuId}}",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "DELETE /cart",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/commerce/cart",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /checkout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/commerce/checkout",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idempotencyKey\": \"checkout-demo-001\",\n  \"shippingAddress\": {\n    \"name\": \"Demo customer\",\n    \"line1\": \"123 Demo Street\",\n    \"city\": \"Indore\",\n    \"state\": \"Madhya Pradesh\",\n    \"postalCode\": \"452001\",\n    \"country\": \"IN\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /orders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/commerce/orders",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "GET /orders/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/commerce/orders/{{id}}",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /orders/:id/cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/commerce/orders/{{id}}/cancel",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /admin/discounts",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/commerce/admin/discounts",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SAVE10\",\n  \"percentBps\": 1000,\n  \"startsAt\": \"2027-01-01T00:00:00Z\",\n  \"endsAt\": \"2027-02-01T00:00:00Z\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "discovery",
+      "item": [
+        {
+          "name": "POST /index/:productId",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/discovery/index/{{productId}}",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /search",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/discovery/search",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"wireless headphones\",\n  \"limit\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /answer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/discovery/answer",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"wireless headphones\",\n  \"limit\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /recommendations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/discovery/recommendations",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        }
+      ]
+    },
+    {
+      "name": "webhooks",
+      "item": [
+        {
+          "name": "POST /sandbox",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/webhooks/sandbox",
+            "description": "Replace placeholder IDs; use authorized role. Sandbox webhook requires a freshly signed exact body.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"event-demo-001\",\n  \"type\": \"payment.succeeded\",\n  \"orderId\": \"00000000-0000-4000-8000-000000000001\",\n  \"reference\": \"payment-demo-001\",\n  \"amountMinor\": 149900,\n  \"currency\": \"INR\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fulfillment",
+      "item": [
+        {
+          "name": "POST /orders/:id/payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/fulfillment/orders/{{id}}/payment",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "GET /orders/:id/payment",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/fulfillment/orders/{{id}}/payment",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /admin/orders/:id/shipment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/fulfillment/admin/orders/{{id}}/shipment",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /returns",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/fulfillment/returns",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderItemId\": \"00000000-0000-4000-8000-000000000001\",\n  \"reason\": \"Product did not meet expectations\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /returns",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/fulfillment/returns",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "GET /admin/returns",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/fulfillment/admin/returns",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "PATCH /admin/returns/:id",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/fulfillment/admin/returns/{{id}}",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /admin/returns/:id/refund",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/fulfillment/admin/returns/{{id}}/refund",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /admin/settlements",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/fulfillment/admin/settlements",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"00000000-0000-4000-8000-000000000001\",\n  \"sellerId\": \"00000000-0000-4000-8000-000000000002\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /seller/settlements",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/fulfillment/seller/settlements",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        }
+      ]
+    },
+    {
+      "name": "agent",
+      "item": [
+        {
+          "name": "POST /workflows",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/agent/workflows",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"headphones\",\n  \"quantity\": 1,\n  \"requestKey\": \"00000000-0000-4000-8000-000000000001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /workflows/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/agent/workflows/{{id}}",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /workflows/:id/select",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/agent/workflows/{{id}}/select",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skuId\": \"00000000-0000-4000-8000-000000000001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /workflows/:id/approve",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/agent/workflows/{{id}}/approve",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approve\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /workflows/:id/cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/agent/workflows/{{id}}/cancel",
+            "description": "Use the appropriate role and replace placeholder IDs."
+          }
+        },
+        {
+          "name": "POST /mcp",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/agent/mcp",
+            "description": "Use the appropriate role and replace placeholder IDs.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: marketsphere
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16-trixie
+    container_name: marketsphere-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: marketsphere
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: marketsphere_db
+    ports:
+      - "127.0.0.1:5443:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marketsphere -d marketsphere_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: marketsphere-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6383:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:
+  redis_data:
