@@ -1,3 +1,4 @@
+import discoveryRoutes from "./modules/discovery/routes.js";
 import commerceRoutes from "./modules/commerce/routes.js";
 import inventoryRoutes from "./modules/inventory/routes.js";
 import catalogRoutes from "./modules/catalog/routes.js";
@@ -72,6 +73,8 @@ app.use("/api/v1/catalog", catalogRoutes);
 app.use("/api/v1/inventory", inventoryRoutes);
 
 app.use("/api/v1/commerce", commerceRoutes);
+
+app.use("/api/v1/discovery", discoveryRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
