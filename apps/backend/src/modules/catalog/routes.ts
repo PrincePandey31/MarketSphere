@@ -77,11 +77,13 @@ router.get("/products/:id", endpoint(async (req, res) => {
 }));
 router.use((_req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
 router.use(authenticate);
-router.post("/seller/applications", allowRoles("CUSTOMER"), endpoint(async (req, res) => {
+router.post("/seller/applications", allowRoles("CUSTOMER", "SELLER"), endpoint(async (req, res) => {
   const input = parsed(application, req.body);
   const row = await prisma.$transaction(async tx => {
-    const user = await tx.$queryRaw<{ id: string }[]>`SELECT id FROM "User" WHERE id = ${getActor(res).id} AND active = true AND role = 'CUSTOMER' FOR UPDATE`;
-    if (!user.length) throw new CatalogError(403, "Customer account required");
+    const user = await tx.$queryRaw<{ id: string }[]>`SELECT id FROM "User" WHERE id = ${getActor(res).id} AND active = true AND role IN ('CUSTOMER', 'SELLER') FOR UPDATE`;
+    if (!user.length) throw new CatalogError(403, "Active customer or seller account required");
+    const existing = await tx.seller.findUnique({ where: { userId: getActor(res).id }, select: { id: true } });
+    if (existing) throw new CatalogError(409, "Seller application already exists");
     const created = await tx.seller.create({ data: { ...input, userId: getActor(res).id }, select: sellerSelect });
     await audit(tx, res, "SELLER_APPLIED", "Seller", created.id);
     return created;
@@ -105,7 +107,7 @@ router.post("/admin/applications/:id/approve", allowRoles("ADMIN"), endpoint(asy
     if (!current) throw new CatalogError(404, "Application not found");
     const updated = await tx.seller.updateMany({ where: { id, status: "PENDING" }, data: { status: "APPROVED" } });
     if (!updated.count) throw new CatalogError(409, "Application is not pending");
-    const promoted = await tx.user.updateMany({ where: { id: current.userId, active: true, role: "CUSTOMER" }, data: { role: "SELLER" } });
+    const promoted = await tx.user.updateMany({ where: { id: current.userId, active: true, role: { in: ["CUSTOMER", "SELLER"] } }, data: { role: "SELLER" } });
     if (!promoted.count) throw new CatalogError(409, "Account cannot be promoted");
     await audit(tx, res, "SELLER_APPROVED", "Seller", id);
     return tx.seller.findUniqueOrThrow({ where: { id }, select: sellerSelect });
